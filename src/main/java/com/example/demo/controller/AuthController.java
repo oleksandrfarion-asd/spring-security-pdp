@@ -1,7 +1,10 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.LoginRequest;
 import com.example.demo.dto.RegistrationRequest;
+import com.example.demo.dto.TokenResponse;
 import com.example.demo.dto.UserResponse;
+import com.example.demo.service.AuthService;
 import com.example.demo.service.RegistrationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,10 +21,16 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
 	private final RegistrationService registrationService;
+	private final AuthService authService;
 
 	@PostMapping("/register")
 	@ResponseStatus(HttpStatus.CREATED)
-	public UserResponse register(@Valid @RequestBody RegistrationRequest registrationRequest) {
-		return registrationService.register(registrationRequest.username(), registrationRequest.password());
+	public UserResponse register(@Valid @RequestBody RegistrationRequest request) {
+		return registrationService.register(request.username(), request.password());
+	}
+
+	@PostMapping("/login")
+	public TokenResponse login(@Valid @RequestBody LoginRequest request) {
+		return authService.login(request.username(), request.password());
 	}
 }
