@@ -27,10 +27,10 @@ public class RegistrationService {
 		newUser.setPassword(passwordEncoder.encode(password));
 		newUser.setRole(Role.USER);
 
-		return mapToResponse(userRepository.save(newUser));
+		return toResponse(userRepository.save(newUser));
 	}
 
-	private UserResponse mapToResponse(User user) {
+	private UserResponse toResponse(User user) {
 		return new UserResponse(user.getId(), user.getUsername(), user.getRole());
 	}
 }
